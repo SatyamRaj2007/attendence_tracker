@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>#chat{height:300px; overflow-y:scroll; border:1px solid #ccc; padding:10px;}</style>
+</head>
+<body>
+<h2>Class Chat 💬</h2>
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message">
+<button onclick="send()">Send</button>
+
+<div id="helpBoard">
+<b>Need Help?</b>
+<p id="helpText"></p>
+<button onclick="nextHelp()">Next</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+checkLogin();
+initHelp();
+let uid = localStorage.getItem("user_id");
+
+function load(){
+  fetch("http://127.0.0.1:5000/chat/messages")
+  .then(r=>r.json())
+  .then(data=>{
+    chat.innerHTML = "";
+    data.forEach(m=>chat.innerHTML+=`<p><b>${m[0]}:</b> ${m[1]}</p>`);
+  });
+}
+function send(){
+  fetch("http://127.0.0.1:5000/chat/send",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({user_id:uid, message:msg.value})
+  }).then(()=>{msg.value=""; load();});
+}
+setInterval(load,3000);
+load();
+</script>
+</body>
+</html>

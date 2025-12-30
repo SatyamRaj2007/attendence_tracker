@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>Student Dashboard</h2>
+
+<div class="card">
+<p>🔥 Streak: <span id="streak"></span></p>
+<p>⭐ Points: <span id="points"></span></p>
+</div>
+
+<h3>📈 Attendance Prediction</h3>
+<p id="prediction"></p>
+
+<h3>📊 Monthly Attendance</h3>
+<canvas id="chart"></canvas>
+
+<div id="helpBoard">
+<b>Need Help?</b>
+<p id="helpText"></p>
+<button onclick="nextHelp()">Next</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+checkLogin();
+initHelp();
+
+document.getElementById("streak").innerText = localStorage.getItem("streak");
+document.getElementById("points").innerText = localStorage.getItem("points");
+
+let user_id = localStorage.getItem("user_id");
+
+// Attendance Prediction
+fetch(`http://127.0.0.1:5000/attendance/predict/${user_id}`)
+.then(r=>r.json())
+.then(d=>{
+  prediction.innerHTML = `Attendance: ${d.attendance_percentage}%<br>Streak: ${d.streak} days<br><b>Prediction:</b> ${d.prediction}`;
+});
+
+// Monthly chart
+fetch(`http://127.0.0.1:5000/attendance/monthly/${user_id}/2025-12`)
+.then(r=>r.json())
+.then(d=>{
+  new Chart(document.getElementById("chart"), {
+    type:"doughnut",
+    data:{
+      labels:["Present","Absent"],
+      datasets:[{data:[d.present, d.total-d.present]}]
+    }
+  });
+});
+</script>
+</body>
+</html>

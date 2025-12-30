@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Teacher Dashboard</h2>
+
+<input type="number" id="student_id" placeholder="Student ID">
+<select id="status">
+<option value="1">Present</option>
+<option value="0">Absent</option>
+</select>
+<button onclick="mark()">Mark Attendance</button>
+
+<div id="helpBoard">
+<b>Need Help?</b>
+<p id="helpText"></p>
+<button onclick="nextHelp()">Next</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+checkLogin();
+initHelp();
+let uid = localStorage.getItem("user_id");
+
+function mark(){
+  fetch("http://127.0.0.1:5000/attendance/mark",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({user_id:student_id.value, status:parseInt(status.value)})
+  }).then(r=>r.json())
+  .then(d=> alert(`Streak: ${d.streak} | Points: ${d.points}`));
+}
+</script>
+</body>
+</html>

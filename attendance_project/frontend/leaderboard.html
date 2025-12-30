@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>🏆 Leaderboard</h2>
+<ol id="list"></ol>
+
+<div id="helpBoard">
+<b>Need Help?</b>
+<p id="helpText"></p>
+<button onclick="nextHelp()">Next</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+checkLogin();
+initHelp();
+
+fetch("http://127.0.0.1:5000/leaderboard")
+.then(r=>r.json())
+.then(data=>{
+  data.forEach(d=>{
+    list.innerHTML += `<li>${d[0]} - ⭐ ${d[1]} | 🔥 ${d[2]}</li>`;
+  });
+});
+</script>
+</body>
+</html>

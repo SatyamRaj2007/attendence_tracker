@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Attendance History</h2>
+<table>
+<tr><th>Date</th><th>Status</th></tr>
+<tbody id="data"></tbody>
+</table>
+
+<div id="helpBoard">
+<b>Need Help?</b>
+<p id="helpText"></p>
+<button onclick="nextHelp()">Next</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+checkLogin();
+initHelp();
+let uid = localStorage.getItem("user_id");
+
+fetch(`http://127.0.0.1:5000/attendance/history/${uid}`)
+.then(r=>r.json())
+.then(rows=>{
+  rows.forEach(r=>{
+    data.innerHTML += `<tr><td>${r[0]}</td><td class="${r[1]? 'present':'absent'}">${r[1]? 'Present':'Absent'}</td></tr>`;
+  });
+});
+</script>
+</body>
+</html>
